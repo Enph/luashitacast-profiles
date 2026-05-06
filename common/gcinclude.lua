@@ -59,7 +59,7 @@ in each individual job lua file. Unless you know what you're doing then it is be
 ]]
 gcdisplay = gFunc.LoadFile('common\\gcdisplay.lua');
 
-gcinclude.AliasList = T{'gcmessages','wsdistance','setcycle','dt','th','kite','meleeset','gcdrain','gcaspir','nukeset','burst','weapon','elecycle','helix','weather','nuke','death','fight','sir','tankset','proc','cj','pupmode','tpgun','cormsg','forcestring','siphon','warpring','telering','rrset','craftset','fishset'};
+gcinclude.AliasList = T{'gcmessages','wsdistance','setcycle','dt','th','dw','kite','meleeset','gcdrain','gcaspir','nukeset','burst','weapon','elecycle','helix','weather','nuke','death','fight','sir','tankset','proc','cj','pupmode','tpgun','cormsg','forcestring','siphon','warpring','telering','rrset','craftset','fishset'};
 gcinclude.Towns = T{'Tavnazian Safehold','Al Zahbi','Aht Urhgan Whitegate','Nashmau','Southern San d\'Oria [S]','Bastok Markets [S]','Windurst Waters [S]','San d\'Oria-Jeuno Airship','Bastok-Jeuno Airship','Windurst-Jeuno Airship','Kazham-Jeuno Airship','Southern San d\'Oria','Northern San d\'Oria','Port San d\'Oria','Chateau d\'Oraguille','Bastok Mines','Bastok Markets','Port Bastok','Metalworks','Windurst Waters','Windurst Walls','Port Windurst','Windurst Woods','Heavens Tower','Ru\'Lude Gardens','Upper Jeuno','Lower Jeuno','Port Jeuno','Rabao','Selbina','Mhaura','Kazham','Norg','Mog Garden','Celennia Memorial Library','Western Adoulin','Eastern Adoulin'};
 gcinclude.LockingRings = T{'Echad Ring', 'Trizek Ring', 'Endorsement Ring', 'Capacity Ring', 'Warp Ring','Facility Ring','Dim. Ring (Dem)','Dim. Ring (Mea)','Dim. Ring (Holla)'};
 gcinclude.DistanceWS = T{'Flaming Arrow','Piercing Arrow','Dulling Arrow','Sidewinder','Blast Arrow','Arching Arrow','Empyreal Arrow','Refulgent Arrow','Apex Arrow','Namas Arrow','Jishnu\'s Randiance','Hot Shot','Split Shot','Sniper Shot','Slug Shot','Blast Shot','Heavy Shot','Detonator','Numbing Shot','Last Stand','Coronach','Wildfire','Trueflight','Leaden Salute','Myrkr','Dagan','Moonlight','Starlight'};
@@ -156,6 +156,11 @@ function gcinclude.SetVariables()
 	if (player.MainJob == 'BLU') then
 		gcdisplay.CreateToggle('CJmode', false);
 	end
+	if (player.SubJob == 'NIN') or (player.SubJob == 'DNC') then
+		gcdisplay.CreateToggle('DW', true);
+	else
+		gcdisplay.CreateToggle('DW', false);
+	end
 end
 
 function gcinclude.HandleCommands(args)
@@ -187,6 +192,10 @@ function gcinclude.HandleCommands(args)
 		gcdisplay.AdvanceToggle('DTset');
 		toggle = 'DT Set';
 		status = gcdisplay.GetToggle('DTset');
+	elseif (args[1] == 'dw') then
+		gcdisplay.AdvanceToggle('DW');
+		toggle = 'DW Set';
+		status = gcdisplay.GetToggle('DW');
 	elseif (args[1] == 'weapon') then
 		gcdisplay.AdvanceCycle('Weapon');
 		toggle = 'Weapon';
@@ -378,16 +387,41 @@ function gcinclude.HandleCommands(args)
 end
 
 function gcinclude.CheckCommonDebuffs()
-	local weakened = gData.GetBuffCount('Weakened');
-	local sleep = gData.GetBuffCount('Sleep');
-	local doom = (gData.GetBuffCount('Doom'))+(gData.GetBuffCount('Bane'));
-	local charmed = gData.GetBuffCount('Charm');
+	local player = gData.GetPlayer()
+	local weakened = gData.GetBuffCount('Weakened')
+	local sleep = gData.GetBuffCount('Sleep')
+	local doom = gData.GetBuffCount('Doom') + gData.GetBuffCount('Bane')
+	local charmed = gData.GetBuffCount('Charm')
 
-	if (sleep >= 1) then gFunc.EquipSet(gcinclude.sets.Sleeping) end
+	if sleep >= 1 then
+		gFunc.EquipSet(gcinclude.sets.Sleeping)
+
+		if charmed >= 1 then
+			return
+		end
+
+		if weaponLockedForSleep == false then
+			if player.MainJob == "RDM" then
+				AshitaCore:GetChatManager():QueueCommand(1, '/equip Main "Caliburnus"')
+				weaponLockedForSleep = true
+
+			elseif player.MainJob == "WAR" then
+				AshitaCore:GetChatManager():QueueCommand(1, '/equip Main "Laphria"')
+				weaponLockedForSleep = true
+			end
+		end
+	else
+		if weaponLockedForSleep == true then
+			AshitaCore:GetChatManager():QueueCommand(1, '/lac enable main')
+			weaponLockedForSleep = false
+		end
+	end
+
 	if (doom >= 1) then	gFunc.EquipSet(gcinclude.sets.Doomed) end
 	if (weakened >= 1) then gFunc.EquipSet(gcinclude.sets.Reraise) end
-	-- if (charmed >= 1) then (function() AshitaCore:GetChatManager():QueueCommand(-1, '/equip Main Hoe')end):once(0.1)
-	-- end
+	if (charmed >= 1) then
+		(function() AshitaCore:GetChatManager():QueueCommand(-1, '/equip Main Hoe')end):once(0.1);
+	end
 end
 
 function gcinclude.CheckAbilityRecast(check)

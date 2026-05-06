@@ -31,8 +31,12 @@ local sets = {
     },
     Idle_Refresh = {
         -- Head = 'Befouled Crown',
+        Neck = 'Sibyl Scarf',
         Waist = 'Fucho-no-Obi',
+        Ring1 = 'Stikini Ring +1',
+        Ring2 = 'Stikini Ring +1',
         -- Legs = 'Assid. Pants +1',
+        Back = { Name = 'Taranus\'s Cape', Augment = { [1] = '"Fast Cast"+10', [2] = 'Magic Damage+20', [3] = 'MP+80', [4] = 'Mag. Acc.+20' } },
     },
     Town = {
         Main = 'Bunzi\'s Rod',
@@ -58,7 +62,7 @@ local sets = {
         Ring1 = 'Murky Ring',
         Ring2 = 'Gelatinous Ring +1',
         -- Back = { Name = 'Taranus\'s Cape', Augment = { [1] = 'Damage taken-5%', [2] = '"Mag. Atk. Bns."+10', [3] = 'Mag. Acc+20', [4] = 'INT+20', [5] = 'Magic Damage +20' } },
-        -- Waist = 'Gishdubar Sash',
+        Waist = 'Gishdubar Sash',
         Legs = 'Nyame Flanchard',
         Feet = 'Nyame Sollerets',
     },
@@ -82,20 +86,20 @@ local sets = {
     },
 
 
-    Precast = {
-        Ammo = 'Impatiens',
-        -- Head = 'Haruspex Hat',
-        Neck = 'Baetyl Pendant',
-        Ear1 = 'Malignance Earring',
+    Precast = { -- 66 without Oseem
+        Ammo = 'Impatiens', -- QM 2
+        Head = 'Merlinic Hood', -- 8, Oseem Aug - FC 6%+
+        Neck = 'Baetyl Pendant', -- 4
+        Ear1 = 'Malignance Earring', -- 4
         Ear2 = 'Loquac. Earring', -- 2
-        Body = 'Zendik Robe',
-        -- Hands = 'Mallquis Cuffs +2',
-        Ring1 = 'Kishar Ring',
+        Body = 'Zendik Robe', -- 13
+        -- Hands = 'Merlinic Dastanas', -- Oseem Aug - FC 6%+
+        Ring1 = 'Kishar Ring', -- 4
         Ring2 = 'Lebeche Ring',-- QM 2
-        -- Back = 'Swith Cape +1',
-        Waist = 'Embla Sash',
+        Back = { Name = 'Taranus\'s Cape', Augment = { [1] = '"Fast Cast"+10', [2] = 'Magic Damage+20', [3] = 'MP+80', [4] = 'Mag. Acc.+20' } },
+        Waist = 'Embla Sash', -- 5
         Legs = 'Agwu\'s Slops',
-        Feet = 'Volte Gaiters',
+        Feet = 'Volte Gaiters', -- FC 6%
     },
     Cure_Precast = {
         Ear1 = 'Mendi. Earring',
@@ -179,21 +183,21 @@ local sets = {
         Neck = 'Erra Pendant',
         Ear1 = 'Malignance Earring',
         Ear2 = 'Regal Earring',
-        -- Body = 'Arch. Coat +3',
+        Body = 'Arch. Coat +1',
         Hands = 'Regal Cuffs',
         Ring1 = 'Kishar Ring',
         Ring2 = 'Stikini Ring +1',
         -- Back = { Name = 'Aurist\'s Cape +1', AugPath='A' },
         Waist = { Name = 'Acuity Belt +1', AugPath='A' },
-        Legs = 'Wicce Chausses +2',
-        Feet = 'Wicce Sabots +2',
+        Legs = 'Wicce Chausses +3',
+        Feet = 'Wicce Sabots +3',
     },
     Macc = {
         Main = 'Bunzi\'s Rod',
         Sub = 'Ammurapi Shield',
         Ammo = 'Pemphredo Tathlum',
         Head = 'Nyame Helm',
-        -- Neck = 'Src. Stole +1',
+        Neck = 'Src. Stole +1',
         Ear1 = 'Malignance Earring',
         Ear2 = 'Regal Earring',
         Body = 'Spaekona\'s Coat +2',
@@ -210,6 +214,7 @@ local sets = {
         Main = 'Bunzi\'s Rod',
         Sub = 'Ammurapi Shield',
         Ammo = 'Pemphredo Tathlum',
+        Head = 'Pixie Hairpin +1',
         Neck = 'Erra Pendant',
         Ear1 = 'Malignance Earring',
         Ear2 = 'Regal Earring',
@@ -226,18 +231,18 @@ local sets = {
         Main = 'Marin Staff +1',
         Sub = 'Enki Strap',
         Ammo = 'Sroda Tathlum',
-        Head = 'Wicce Petasos +2',
+        Head = 'Wicce Petasos +3',
         Neck = 'Baetyl Pendant',
         Ear1 = 'Malignance Earring',
         Ear2 = 'Regal Earring',
         Body = 'Spaekona\'s Coat +2',
-        Hands = 'Wicce Gloves +2',
+        Hands = 'Wicce Gloves +3',
         Ring1 = 'Freke Ring',
         Ring2 = { Name = 'Metamor. Ring +1', AugPath='A' },
-        -- Back = { Name = 'Taranus\'s Cape', Augment = { [1] = 'Damage taken-5%', [2] = '"Mag. Atk. Bns."+10', [3] = 'Mag. Acc+20', [4] = 'INT+20', [5] = 'Magic Damage +20' } },
+        Back = { Name = 'Taranus\'s Cape', Augment = { [1] = '"Mag. Atk. Bns."+10', [2] = 'Magic Damage+20', [3] = 'INT+30', [4] = 'Mag. Acc.+20' } },
         Waist = { Name = 'Acuity Belt +1', AugPath='A' },
-        Legs = 'Wicce Chausses +2',
-        Feet = 'Wicce Sabots +2',
+        Legs = 'Wicce Chausses +3',
+        Feet = 'Wicce Sabots +3',
     },
     NukeACC = {
         Waist = { Name = 'Acuity Belt +1', AugPath='A' },
@@ -247,14 +252,14 @@ local sets = {
         Sub = 'Ammurapi Shield',
         Ammo = 'Ghastly Tathlum +1',
         Head = 'Ea Hat', -- 6 and 6
-        -- Neck = 'Src. Stole +1', -- 8 and 0
-        Body = 'Wicce Chausses +2',
+        Neck = 'Src. Stole +1', -- 8 and 0
+        Body = 'Wicce Chausses +3',
         Hands = 'Agwu\'s Gages', -- 0 and 6
         Ring1 = 'Freke Ring',
         Ring2 = { Name = 'Metamor. Ring +1', AugPath='A' },
-        -- Back = { Name = 'Taranus\'s Cape', Augment = { [1] = 'Damage taken-5%', [2] = '"Mag. Atk. Bns."+10', [3] = 'Mag. Acc+20', [4] = 'INT+20', [5] = 'Magic Damage +20' } }, -- 5 and 0
+        Back = { Name = 'Taranus\'s Cape', Augment = { [1] = '"Mag. Atk. Bns."+10', [2] = 'Magic Damage+20', [3] = 'INT+30', [4] = 'Mag. Acc.+20' } },
         Waist = { Name = 'Acuity Belt +1', AugPath='A' },
-        Legs = 'Wicce Chausses +2',
+        Legs = 'Wicce Chausses +3',
         Feet = 'Agwu\'s Pigaches', -- 4 and 4
     },
     Helix = {
@@ -271,10 +276,10 @@ local sets = {
         -- Feet = 'Amalric Nails +1',
     },
     Death = {
-        -- Main = 'Marin Staff +1',
-        -- Sub = 'Enki Strap',
+        Main = 'Marin Staff +1',
+        Sub = 'Enki Strap',
         Ammo = 'Ghastly Tathlum +1',
-        -- Head = 'Pixie Hairpin +1',
+        Head = 'Pixie Hairpin +1',
         Neck = 'Sanctity Necklace',
         Ear1 = 'Mendi. Earring',
         Ear2 = 'Regal Earring',
@@ -282,13 +287,13 @@ local sets = {
         -- Hands = 'Nyame Gauntlets',
         -- Ring1 = 'Archon Ring',
         Ring2 = { Name = 'Metamor. Ring +1', AugPath='A' },
-        -- Back = 'Aurist\'s Cape +1',
+        Back = { Name = 'Taranus\'s Cape', Augment = { [1] = '"Mag. Atk. Bns."+10', [2] = 'Magic Damage+20', [3] = 'INT+30', [4] = 'Mag. Acc.+20' } },
         -- Waist = { Name = 'Acuity Belt +1', AugPath='A' },
         -- Legs = 'Agwu\'s Slops',
         -- Feet = 'Agwu\'s Pigaches',
     },
     Af_Body = {Body = 'Spaekona\'s Coat +2'},
-    EmpyLegs = {Legs ='Wicce Chausses +2'},
+    EmpyLegs = {Legs ='Wicce Chausses +3'},
 
     Preshot = {
     },
@@ -309,7 +314,7 @@ local sets = {
         -- Ring2 = 'Metamor. Ring +1',
         -- Back = 'Aurist\'s Cape +1',
         -- Waist = 'Shinjutsu-no-Obi +1',
-        -- Legs = 'Wicce Chausses +2',
+        -- Legs = 'Wicce Chausses +3',
         -- Feet = 'Nyame Sollerets',
     },
     Ws_Hybrid = {
@@ -335,7 +340,20 @@ local sets = {
         Legs = 'Arch. Tonban +1',
         Feet = 'Arch. Sabots +1',
     }
-};
+,
+    ['test'] = {
+        Main = { Name = 'Bunzi\'s Rod', AugPath='A' },
+        Ammo = 'Pemphredo Tathlum',
+        Head = 'Agwu\'s Cap',
+        Neck = { Name = 'Loricate Torque +1', AugPath='A' },
+        Ear1 = 'Eabani Earring',
+        Ring1 = 'Stikini Ring +1',
+        Ring2 = { Name = 'Metamor. Ring +1', AugPath='A' },
+        Back = { Name = 'Taranus\'s Cape', Augment = { [1] = '"Mag. Atk. Bns."+10', [2] = 'Magic Damage+20', [3] = 'INT+30', [4] = 'Mag. Acc.+20' } },
+        Waist = 'Gishdubar Sash',
+        Legs = 'Agwu\'s Slops',
+        Feet = 'Volte Gaiters',
+    }};
 profile.Sets = sets;
 
 profile.Packer = {

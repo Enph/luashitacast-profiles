@@ -173,7 +173,26 @@ local sets = {
     Dispelga_Precast = {
         Main = 'Daybreak',
     },
-
+    Impact_Precast = {
+        Head = 'displaced',
+        Body = 'Crepuscular Cloak',
+    },
+    Impact = {
+        Sub = 'Ammurapi Shield',
+        -- Range = 'Ullr',
+        Head = 'displaced',
+        -- Neck = ' Dls. Torque +2',
+        Ear1 = 'Malignance Earring',
+        Ear2 = 'Snotra Earring',
+        Body = 'Crepuscular Cloak',
+        -- Hands = 'Leth. Ganth. +3',
+        Ring1 = 'Stikini Ring +1',
+        Ring2 = { Name = 'Metamor. Ring +1', AugPath='A' },
+        -- Back = '',
+        Waist = 'Acuity Belt +1',
+        -- Legs = 'Leth Fuseau +3',
+        -- Feet = 'Leth. Houseaux +3',
+    },
     Cure = {--I cap is 50, II cap is 30
         Main = 'Queller Rod',
         Sub = 'Sors Shield',
@@ -497,6 +516,10 @@ profile.HandlePrecast = function()
 
     gFunc.EquipSet(sets.Precast);
 
+    if string.match(spell.Name, 'Impact') then
+        gFunc.EquipSet(sets.Impact_Precast)
+    end
+
     if (spell.Skill == 'Enhancing Magic') then
         gFunc.EquipSet(sets.Enhancing_Precast);
 
@@ -506,7 +529,6 @@ profile.HandlePrecast = function()
     elseif (spell.Skill == 'Healing Magic') then
         gFunc.EquipSet(sets.Cure_Precast);
     elseif (spell.Skill == 'Enfeebling Magic') then
-        -- gFunc.EquipSet(sets.Precast)
         if string.match(spell.Name, 'Dispelga') then
             gFunc.EquipSet(sets.Dispelga_Precast)
         end
@@ -526,8 +548,6 @@ profile.HandleMidcast = function()
         gFunc.EquipSet(sets.Erase)
     elseif spell.Name:match('^Bar') then
         gFunc.EquipSet(sets.Barspells);
-    elseif string.match(spell.Name, 'Dispelga') then
-        gFunc.EquipSet(sets.Dispelga);
     elseif (spell.Skill == 'Enhancing Magic') then
         gFunc.EquipSet(sets.Enhancing);
         if (target.Name == me) then
@@ -567,10 +587,16 @@ profile.HandleMidcast = function()
         end
     elseif (spell.Skill == 'Enfeebling Magic') then
         gFunc.EquipSet(sets.Enfeebling);
+            if string.match(spell.Name, 'Dispelga') then
+                gFunc.Equip('Main', 'Daybreak');
+            end
     elseif (spell.Skill == 'Dark Magic') then
         gFunc.EquipSet(sets.Enfeebling); -- mostly macc anyways
         if (string.match(spell.Name, 'Aspir') or string.match(spell.Name, 'Drain')) then
             gFunc.EquipSet(sets.Drain);
+        end
+        if string.match(spell.Name, 'Impact') then
+            gFunc.EquipSet(sets.Impact);
         end
     end
 	if (gcdisplay.GetToggle('TH') == true) then gFunc.EquipSet(sets.TH) end

@@ -3,24 +3,6 @@ gcinclude = gFunc.LoadFile('common\\gcinclude.lua');
 
 local sets = {
 
-    Template = {
-        -- Main = '',
-        -- Sub = '',
-        -- Ammo = '',
-        -- Head = '',
-        -- Neck = '',
-        -- Ear1 = '',
-        -- Ear2 = '',
-        -- Body = '',
-        -- Hands = '',
-        -- Ring1 = '',
-        -- Ring2 = '',
-        -- Back = '',
-        -- Waist = '',
-        -- Legs = '',
-        -- Feet = '',
-    },
-
     Idle = {
         Main = 'Sakpata\'s Sword',
         Sub = 'Sacro Bulwark',
@@ -47,14 +29,19 @@ local sets = {
         Ring2 = 'Chirich Ring +1',
         Neck = 'Sanctity Necklace',
     },
-    Idle_Refresh = { -- 15
-        Main = 'Colada',
+    Idle_Refresh = { -- 16
+        Main = 'Daybreak',
+        Sub = 'Sacro Bulwark',
+        Ammo = 'Homiliary', -- 1
         Head = 'Viti. Chapeau +4', --3
         Neck = 'Sibyl Scarf', --1
+        Ear1 = 'Odnowa Earring +1',
+        -- Ear2 = '',
         Body = 'Lethargy Sayon +3', --4
+        Hands = { Name = 'Chironic Gloves', Augment = { [1] = '"Mag. Atk. Bns."+14', [2] = '"Refresh"+1', [3] = 'AGI+9', [4] = 'Mag. Acc.+25' } },
         Ring1 = 'Stikini Ring +1',  --1
         Ring2 = 'Stikini Ring +1', --1
-        Hands = { Name = 'Chironic Gloves', Augment = { [1] = '"Mag. Atk. Bns."+14', [2] = '"Refresh"+1', [3] = 'AGI+9', [4] = 'Mag. Acc.+25' } },
+        Waist = 'Flume Belt',
         Legs = { Name = 'Chironic Hose', Augment = { [1] = '"Mag. Atk. Bns."+12', [2] = 'Mag. Acc.+12', [3] = 'Pet: Attack+24', [4] = '"Refresh"+2', [5] = 'Pet: Rng.Atk.+24', [6] = 'Pet: STR+4' } },
         Feet = { Name = 'Chironic Slippers', Augment = { [1] = '"Fast Cast"+3', [2] = '"Cure" potency +2%', [3] = 'Accuracy+2', [4] = '"Refresh"+2', [5] = 'Attack+2' } },
     },
@@ -108,37 +95,48 @@ local sets = {
     },
 
     Tp_Default = { -- PDT:-37, MDT:-50
+        -- Sub = 'Sacro Bulwark',
         Ammo = 'Coiste Bodhar',
         Head = 'Malignance Chapeau',
         Neck = 'Anu Torque',
-        Ear1 = 'Suppanomimi',
-        Ear2 = 'Eabani Earring',
+        Ear1 = 'Sherida Earring',
+        Ear2 = 'Dedition Earring',
         Body = 'Malignance Tabard',
         Hands = 'Malignance Gloves',
         Ring1 = 'Chirich Ring +1',
         Ring2 = 'Crepuscular Ring',
-        Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = 'Accuracy+30', [2] = '"Dual Wield"+10', [3] = 'Attack+20', [4] = 'DEX+20' } },
-        Waist = 'Reiki Yotai',
+        Back = 'Null Shawl',
+        Waist = 'Windbuffet Belt +1',
         Legs = 'Malignance Tights',
         feet = 'Carmine Greaves +1',
     },
-
+    Tp_Dw_Default = {
+        Ear1 = 'Suppanomimi',
+        Ear2 = 'Eabani Earring',
+        Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = 'Accuracy+30', [2] = '"Dual Wield"+10', [3] = 'Attack+20', [4] = 'DEX+20' } },
+        Waist = 'Reiki Yotai',
+    },
     Tp_Hybrid = { -- PDT:-50, MDT:-50
         Ammo = 'Coiste Bodhar',
         Head = 'Malignance Chapeau',
         Neck = 'Anu Torque',
-        Ear1 = 'Suppanomimi',
-        Ear2 = 'Eabani Earring',
+        Ear1 = 'Sherida Earring',
+        Ear2 = 'Dedition Earring',
         Body = 'Malignance Tabard',
         Hands = 'Malignance Gloves',
         Ring1 = 'Murky Ring',
         Ring2 = 'Petrov Ring',
-        Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = 'Accuracy+30', [2] = '"Dual Wield"+10', [3] = 'Attack+20', [4] = 'DEX+20' } },
-        Waist = 'Reiki Yotai',
+        Back = 'Null Shawl',
+        Waist = 'Windbuffet Belt +1',
         Legs = 'Malignance Tights',
         feet = 'Malignance Boots',
     },
-
+    Tp_Dw_Hybrid = {
+        Ear1 = 'Suppanomimi',
+        Ear2 = 'Eabani Earring',
+        Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = 'Accuracy+30', [2] = '"Dual Wield"+10', [3] = 'Attack+20', [4] = 'DEX+20' } },
+        Waist = 'Reiki Yotai',
+    },
     Tp_Acc = {
         Ammo = 'Coiste Bodhar',
         Head = 'Malignance Chapeau',
@@ -154,6 +152,7 @@ local sets = {
         Legs = 'Malignance Tights',
         feet = 'Malignance Boots',
     },
+
     Range = {
         Range = 'Ullr',
         Ammo = 'Stone Arrow',
@@ -182,25 +181,9 @@ local sets = {
     Enhancing_Precast = {
         Waist = 'Siegel Sash',
     },
-    Dispelga = {
-        Main = 'Daybreak',
-    },
     Impact_Precast = {
         Head = 'displaced',
-
-        Range = 'Ullr',
-        Neck = 'Null Loop',
-        Ear1 = 'Alabaster Earring',
-        Ear2 = 'Regal Earring',
-        -- Body = 'Crepuscular Cloak',
-        -- Body = 'Twilight Cloak',
-        Hands = 'Atro. Gloves +4',
-        Ring1 = { Name = 'Metamor. Ring +1', AugPath='A' },
-        Ring2 = 'Stikini Ring +1',
-        Back  = 'Null Shawl',
-        Waist = 'Null Belt',
-        Legs = 'Atro. Tights +4',
-        -- Feet = 'Atro. Boots +4',
+        Body = 'Crepuscular Cloak',
     },
     Stoneskin_Precast = {
         Main = 'Sakpata\'s Sword',
@@ -221,9 +204,20 @@ local sets = {
     },
 
     Impact = {
+        Sub = 'Ammurapi Shield',
+        Range = 'Ullr',
         Head = 'displaced',
-        -- Body = 'Crepuscular Cloak',
-        -- Body = 'Twilight Cloak',
+        Neck = 'Dls. Torque +2',
+        Ear1 = 'Malignance Earring',
+        Ear2 = 'Snotra Earring',
+        Body = 'Crepuscular Cloak',
+        Hands = 'Leth. Ganth. +3',
+        Ring1 = 'Stikini Ring +1',
+        Ring2 = { Name = 'Metamor. Ring +1', AugPath='A' },
+        -- Back = '',
+        Waist = 'Acuity Belt +1',
+        Legs = 'Leth. Fuseau +3',
+        Feet = 'Leth. Houseaux +3',
     },
 
     Cure = {--I cap is 50, II cap is 30
@@ -274,19 +268,20 @@ local sets = {
     },
 
     Duration_Enhancing = {
-        Main = 'Pukulatmuj +1', -- 11
+        -- Main = 'Pukulatmuj +1', -- 11
+        -- Main = 'Colada', -- 11 Enh Duration +4
         -- Sub = 'Forfend +1', -- 10
-        Ammo = 'Staunch Tathlum',
-        -- Head = 'Befouled Crown', -- 16
+        Sub = 'Ammurapi Shield', -- 10
         Head = 'Leth. Chappel +3',
         Neck = 'Dls. Torque +2', --10
         -- Ear1 = 'Andoaa Earring', --5
         Ear1 = 'Leth. Earring +1', --5
         Ear2 = 'Mimir Earring', -- 10
-        Body = 'Viti. Tabard +4', -- 24
+        Body = 'Lethargy Sayon +3', -- 24
         Hands = 'Atro. Gloves +4', -- 25
         Ring1 = 'Stikini Ring +1', --8
         Ring2 = { Name = 'Metamor. Ring +1', AugPath='A' },
+        -- Back = { Name = 'Ghostfyre Cape', Augment = { [1] = 'Enha.mag. skill +7', [2] = 'Enh. Mag. eff. dur. +18', [3] = 'Enfb.mag. skill +7' } }, --7
         Back = { Name = 'Ghostfyre Cape', Augment = { [1] = 'Enha.mag. skill +7', [2] = 'Enh. Mag. eff. dur. +18', [3] = 'Enfb.mag. skill +7' } }, --7
         Waist = 'Embla Sash', -- 5
         Legs = 'Atro. Tights +4', -- 22
@@ -294,7 +289,7 @@ local sets = {
     },
     Self_Enhancing = { -- Enhancing Duration Sets: Barspell, Blink, Haste, Haste II, Flurry, Flurry II
         Main = 'Pukulatmuj +1', -- 11
-        -- Sub = 'Forfend +1', -- 10
+        Sub = 'Forfend +1', -- 10
         Ammo = 'Staunch Tathlum',
         -- Head = 'Befouled Crown', -- 16
         Neck = 'Incanter\'s Torque', --10
@@ -416,8 +411,9 @@ local sets = {
         Waist = { Name = 'Acuity Belt +1', AugPath='A' },
         Legs = 'Chironic hose',
         -- Feet = { Name = 'Medium\'s Sabots', Augment = { [1] = 'MND+6', [2] = '"Conserve MP"+5', [3] = 'MP+40', [4] = '"Cure" potency +3%' } },
+        Feet = 'Viti. Boots +4',
     },
-    EnfeeblingACC = {
+    Enfeebling_ACC = {
         Head = 'Viti. Chapeau +4',
         Neck = 'Dls. Torque +2',
         Ear1 = 'Snotra Earring',
@@ -427,7 +423,7 @@ local sets = {
         Ring1 = 'Stikini Ring +1',
         Ring2 = 'Stikini Ring +1',
     },
-    Mind_Enfeebling = { -- Mind Scaling Spells: Paralyze, Paralyze II, Addle, Addle II, Slow, Slow II
+    Enfeebling_Mind = { -- Mind Scaling Spells: Paralyze, Paralyze II, Addle, Addle II, Slow, Slow II
         Main = 'Daybreak',
         Sub = 'Ammurapi Shield',
         Ammo = 'Regal Gem',
@@ -444,7 +440,7 @@ local sets = {
         Legs = "Leth. Fuseau +3",
         Feet = 'Viti. Boots +4',
     },
-    Int_Enfeebling = { -- Intelligence Scaling Spells: Blind, Blind II
+    Enfeebling_Int = { -- Intelligence Scaling Spells: Blind, Blind II
         Main = 'Marin Staff +1',          -- Type:A / Rank:15
         Sub = 'Enki Strap',
         Ammo = 'Regal Gem',
@@ -461,7 +457,7 @@ local sets = {
         Legs = { Name = 'Psycloth Lappas', AugPath='A' }, -- Type:A / Rank:15
         Feet = 'Viti. Boots +4',
     },
-    Potency_Enfeebling = { -- Skill Based Spells: Frazzle III, Distract III, Poison, Poison II
+    Enfeebling_Potency = { -- Skill Based Spells: Frazzle III, Distract III, Poison, Poison II
         Ammo = 'Regal Gem',
         Head = 'Viti. Chapeau +4',
         Neck = 'Null loop',
@@ -470,13 +466,13 @@ local sets = {
         Body = 'Lethargy Sayon +3',
         Hands = 'Leth. Ganth. +3',
         Ring1 = 'Stikini Ring +1',
-        -- Ring2 = 'Stikini Ring +1',
+        Ring2 = 'Stikini Ring +1',
         Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = '"Mag. Atk. Bns."+10', [2] = 'Magic Damage+20', [3] = 'INT+30', [4] = 'Mag. Acc.+20' } },
         Waist = { Name = 'Obstin. Sash', AugPath='A' },
         Legs = 'Leth. Fuseau +3',
         Feet = 'Viti. Boots +4',
     },
-    Pure_Macc_Enfeebling = { -- Pure Magic Accuracy Spells: Frazzle II, Dispel, Gravity
+    Enfeebling_Pure_Macc = { -- Pure Magic Accuracy Spells: Frazzle II, Dispel, Gravity
         Main = "Daybreak",
         Sub = "Ammurapi Shield",
         Range = "Ullr",
@@ -492,6 +488,9 @@ local sets = {
         Waist = "Null Belt",
         Legs = "Leth. Fuseau +3",
         Feet = "Viti. Boots +4"
+    },
+    Gravity = {
+        Body = 'Lethargy Sayon +3',
     },
     Potency_Duration_Enfeebling = { -- Magic Accuracy & Duration Spells: Sleep, Sleep II, Bind, Break, Silence
         -- Main = 'Contemplator +1', -- Type:A/Rank:15
@@ -510,7 +509,7 @@ local sets = {
         Legs = { Name = 'Psycloth Lappas', AugPath='B' }, -- Type:B/Rank:15
         Feet = 'Viti. Boots +4',
     },
-    Inundation_Enfeebling = { -- TH Set and Duration
+    Inundation = { -- TH Set and Duration
         Ammo = 'Per. Lucky Egg',
         Head = 'Wh. Rarab Cap +1',
         Neck = 'Dls. Torque +2',
@@ -523,7 +522,7 @@ local sets = {
         Main = 'Bunzi\'s Rod',
         Sub = 'Ammurapi Shield',
         Range = 'Ullr',
-        Head = 'Viti. Chapeau +4',
+        Head = 'Pixie Hairpin +1',
         Neck = 'Erra Pendant',
         Ear1 = 'Regal Earring',
         Ear2 = 'Malignance Earring',
@@ -561,7 +560,7 @@ local sets = {
         -- Sub = 'Daybreak', -- /nin
         Sub = 'Ammurapi Shield',
         Ammo = 'Ghastly Tathlum +1',
-        Head = 'Viti. Chapeau +4',
+        Head = 'Ea Hat',
         Neck = 'Sibyl Scarf',
         Ear1 = 'Regal Earring',
         Ear2 = 'Malignance Earring',
@@ -580,8 +579,8 @@ local sets = {
     Preshot = {
     },
     Midshot = {
-        -- Ear1 = 'Telos Earring',
-        -- Ear2 = 'Crep. Earring',
+        Ear1 = 'Telos Earring',
+        Ear2 = 'Crep. Earring',
     },
 
     Weap_Crocea = {
@@ -696,7 +695,7 @@ local sets = {
         -- Sub = 'Ammurapi Shield',
         -- Sub = 'Bunzi\'s Rod',
         Ammo = 'Sroda Tathlum',
-        Head = 'Leth. Chappel +3',
+        Head = 'Pixie Hairpin +1',
         Neck = 'Fotia Gorget',
         Ear1 = 'Malignance Earring',
         Ear2 = 'Regal Earring',
@@ -719,7 +718,7 @@ local sets = {
         Ear1 = 'Malignance Earring',
         Ear2 = 'Regal Earring',
         Body = 'Lethargy Sayon +3',
-        Hands = 'Leth. Gantherots +3',
+        Hands = 'Leth. Ganth. +3',
         Ring1 = 'Freke Ring',
         Ring2 = 'Cornelia\'s Ring',
         Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = 'Weapon skill damage +10%', [2] = 'Magic Damage+20', [3] = 'MND+30', [4] = 'Mag. Acc.+20' } },
@@ -756,7 +755,7 @@ local sets = {
         Ear1 = 'Odnowa Earring +1',
         Ear2 = 'Moonshade Earring',
         Body = 'Lethargy Sayon +3',
-        Hands = 'Leth. Gantherots +3',
+        Hands = 'Leth. Ganth. +3',
         Ring1 = 'Cornelia\'s Ring',
         -- Ring2 = 'Epaminondas\'s Ring',
         Ring2 = 'Gelatinous Ring +1',
@@ -793,7 +792,7 @@ local sets = {
         Ear1 = 'Malignance Earring',
         Ear2 = 'Regal Earring',
         Body = 'Lethargy Sayon +3',
-        Hands = 'Leth. Gantherots +3',
+        Hands = 'Leth. Ganth. +3',
         Ring1 = 'Cornelia\'s Ring',
         Ring2 = 'Freke Ring',
         Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = 'STR+20', [2] = 'Accuracy+20', [3] = 'Attack+20', [4] = 'Weapon skill damage +10%' } },
@@ -802,6 +801,23 @@ local sets = {
         Feet = 'Leth. Houseaux +3',
     },
     Requiescat_Default = {
+        Range = 'displaced',
+        Ammo = 'Coiste Bodhar',
+        Head = 'Viti. Chapeau +4',
+        Neck = 'Fotia Gorget',
+        Ear1 = 'Malignance Earring',
+        Ear2 = 'Regal Earring',
+		Body = 'Viti. Tabard +4',
+        Hands = 'Atro. Gloves +4',
+        Ring1 = { Name = 'Metamor. Ring +1', AugPath='A' },
+        Ring2 = 'Sroda Ring',
+        -- Ring2 = 'Rufescent Ring',
+        Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = 'Weapon skill damage +10%', [2] = 'Magic Damage+20', [3] = 'MND+30', [4] = 'Mag. Acc.+20' } },
+        Waist = 'Fotia Belt',
+        Legs = 'Leth. Fuseau +3',
+        Feet = 'Leth. Houseaux +3',
+    },
+    Requiescat_Hybrid = {
         Range = 'displaced',
         Ammo = 'Coiste Bodhar',
         Head = 'Viti. Chapeau +4',
@@ -837,15 +853,15 @@ local sets = {
         -- Main = 'Maxentius',
         -- Sub = 'Ammurapi Shield',
         -- Sub = 'Thibron',
-        Ammo = 'Oshasha\'s Treatise',
+        Ammo = 'Crepuscular Pebble',
         Head = 'Viti. Chapeau +4',
         Neck = 'Rep. Plat. Medal',
-        Ear1 = 'Ishvara Earring',
+        Ear1 = 'Moonshade Earring',
         Ear2 = 'Regal Earring',
         Body = { Name = 'Nyame Mail', AugPath='B' },
         Hands = 'Atro. Gloves +4',
-        Ring1 = { Name = 'Metamor. Ring +1', AugPath='A' },
-        Ring2 = 'Cornelia\'s Ring',
+        Ring1 = 'Sroda Ring',
+        Ring2 = 'Epaminondas\'s Ring',
         Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = 'STR+20', [2] = 'Accuracy+20', [3] = 'Attack+20', [4] = 'Weapon skill damage +10%' } },
         Waist = { Name = 'Sailfi Belt +1', AugPath='A' },
         Legs = { Name = 'Nyame Flanchard', AugPath='B' },
@@ -861,7 +877,7 @@ local sets = {
         Ear1 = 'Odnowa Earring +1',
         Ear2 = 'Regal Earring',
         Body = { Name = 'Nyame Mail', AugPath='B' },
-        Hands = 'Leth. Gantherots +3',
+        Hands = 'Leth. Ganth. +3',
         Ring1 = 'Murky Ring',
         Ring2 = 'Cornelia\'s Ring',
         Back = { Name = 'Sucellos\'s Cape', Augment = { [1] = 'STR+20', [2] = 'Accuracy+20', [3] = 'Attack+20', [4] = 'Weapon skill damage +10%' } },
@@ -966,13 +982,15 @@ profile.HandleDefault = function()
     gFunc.EquipSet(sets.Idle);
 
 	local player = gData.GetPlayer();
+    local meleeSet = gcdisplay.GetCycle('MeleeSet')
     if (player.Status == 'Engaged') then
         gFunc.EquipSet(sets.Tp_Default)
         if (gcdisplay.GetCycle('Weapon') ~= 'Default') then
             gFunc.EquipSet('Weap_'..gcdisplay.GetCycle('Weapon'));
         end
-        if (gcdisplay.GetCycle('MeleeSet') ~= 'Default') then -- Here we are deciding which armor set to equip ( TP->ws or DPS )
-			gFunc.EquipSet('Tp_' .. gcdisplay.GetCycle('MeleeSet'))
+        gFunc.EquipSet('Tp_' .. meleeSet)
+        if (gcdisplay.GetToggle('DW') == true ) then
+            gFunc.EquipSet('Tp_Dw_' .. meleeSet)
         end
 		if (gcdisplay.GetToggle('TH') == true ) then
             gFunc.EquipSet(sets.TH)
@@ -1018,7 +1036,7 @@ profile.HandlePrecast = function()
     local spell = gData.GetAction();
     gFunc.EquipSet(sets.Precast)
     if string.match(spell.Name, 'Dispelga') then
-        gFunc.EquipSet(sets.Dispelga)
+        gFunc.Equip('Main', 'Daybreak');
     elseif string.match(spell.Name, 'Impact') then
         gFunc.EquipSet(sets.Impact_Precast)
     elseif (spell.Skill == 'Enhancing Magic') then
@@ -1042,15 +1060,6 @@ profile.HandleMidcast = function()
     local target = gData.GetActionTarget();
     local me = AshitaCore:GetMemoryManager():GetParty():GetMemberName(0);
     local player = gData.GetPlayer();
-
-
-    if string.match(spell.Name, 'Dispelga') then
-        gFunc.EquipSet(sets.Dispelga);
-    end
-
-    if string.match(spell.Name, 'Impact') then
-        gFunc.equipSet(sets.Impact);
-    end
 
     if (spell.Skill == 'Enhancing Magic') then
         gFunc.EquipSet(sets.Duration_Enhancing);
@@ -1116,29 +1125,49 @@ profile.HandleMidcast = function()
         if string.match(spell.Name, 'helix') then
             gFunc.EquipSet(sets.Helix);
         end
+        if string.match(spell.Name, 'Impact') then
+            gFunc.EquipSet(sets.Impact);
+        end
         if (player.MPP <= 40) then
             gFunc.EquipSet(sets.Mp_Body);
         end
     elseif (spell.Skill == 'Enfeebling Magic') then
         gFunc.EquipSet(sets.Enfeebling);
         if (gcdisplay.GetToggle('NukeSet') == 'Macc') then
-            gFunc.EquipSet(sets.EnfeeblingACC);
+            gFunc.EquipSet(sets.Enfeebling_ACC);
         end
-        if string.match(spell.Name, 'Paralyze') or string.match(spell.Name, 'Slow') or string.match(spell.Name, 'Addle') then
-            gFunc.EquipSet(sets.Mind_Enfeebling);
-        elseif string.match(spell.Name, 'Poison') then
-            gFunc.EquipSet(sets.Int_Enfeebling);
-        elseif string.match(spell.Name, 'Frazzle II') or string.match(spell.Name, 'Dispel') or string.match(spell.Name, 'Dispelga') or string.match(spell.Name, 'Gravity') or string.match(spell.Name, 'Gravity II') then
-            gFunc.EquipSet(sets.Pure_Macc_Enfeebling);
-        elseif string.match(spell.Name, 'Distract') or string.match(spell.Name, 'Frazzle III') or string.match(spell.Name, 'Poison') then
-            gFunc.EquipSet(sets.Potency_Enfeebling);
+        if string.match(spell.Name, 'Paralyze')
+            or string.match(spell.Name, 'Paralyze II')
+            or string.match(spell.Name, 'Slow')
+            or string.match(spell.Name, 'Slow II')
+            or string.match(spell.Name, 'Addle') then
+                gFunc.EquipSet(sets.Enfeebling_Mind);
+        elseif string.match(spell.Name, 'Poison')
+            or string.match(spell.Name, 'Poison II') then
+                gFunc.EquipSet(sets.Enfeebling_Int);
+        elseif string.match(spell.Name, 'Frazzle II')
+            or string.match(spell.Name, 'Dispel')
+            or string.match(spell.Name, 'Dispelga') then
+                gFunc.EquipSet(sets.Enfeebling_Pure_Macc);
+        elseif string.match(spell.Name, 'Gravity')
+            or string.match(spell.Name, 'Gravity II') then
+                gFunc.EquipSet(sets.Gravity);
+        elseif string.match(spell.Name, 'Distract')
+            or string.match(spell.Name, 'Frazzle III')
+            or string.match(spell.Name, 'Poison') then
+                gFunc.EquipSet(sets.Enfeebling_Potency);
         elseif string.match(spell.Name, 'Inundation') then
-            gFunc.EquipSet(sets.Inundation_Enfeebling);
-        elseif string.match(spell.Name, 'Sleep') or string.match(spell.Name, 'Bind') or string.match(spell.Name, 'Break') or string.match(spell.Name, 'Silence') then
-            gFunc.EquipSet(sets.Potency_Duration_Enfeebling);
+            gFunc.EquipSet(sets.Inundation);
+        elseif string.match(spell.Name, 'Sleep')
+            or string.match(spell.Name, 'Bind')
+            or string.match(spell.Name, 'Break')
+            or string.match(spell.Name, 'Silence') then
+                gFunc.EquipSet(sets.Enfeebling_Potency_Duration);
+        elseif string.match(spell.Name, 'Dispelga') then
+            gFunc.Equip('Main', 'Daybreak');
         end
     elseif (spell.Skill == 'Dark Magic') then
-        gFunc.EquipSet(sets.EnfeeblingACC); -- mostly MACC anyways
+        gFunc.EquipSet(sets.Enfeebling_ACC); -- mostly MACC anyways
         if (string.match(spell.Name, 'Aspir') or string.match(spell.Name, 'Drain')) then
             gFunc.EquipSet(sets.Drain);
         end
